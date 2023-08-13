@@ -216,9 +216,9 @@ undo/redo는 생각해본 내용으로 로직을 구현할 수 있습니다. 하
 
 ### reducer enhancer
 
-reducer enhancer는 `reducer`를 파라미터로 받아서 새로운 액션을 처리할 수 있는 새로운 reducer를 반환하고, 이해하지 못하는 액션에 대한 제어권을 전달받은 `reducer`에 위임합니다.  
+reducer enhancer는 `reducer`를 파라미터로 받아서 새로운 action을 처리할 수 있는 새로운 reducer를 반환하고, 이해하지 못하는 action에 대한 제어권을 전달받은 `reducer`에 위임합니다.  
 
-앞서 작성했던 `undoable`을 reducer enhancer로 만들면 되겠습니다. `reducer`를 전달받고 `undo/redo` 작업을 처리한 후 이해하지 못하는 액션, 즉 그외 액션에 대해서는 전달받은 `reducer`에게 처리를 위임하면 됩니다! 
+앞서 작성했던 `undoable`을 reducer enhancer로 만들면 되겠습니다. `reducer`를 전달받고 `undo/redo` 작업을 처리한 후 이해하지 못하는 action, 즉 그외 action에 대해서는 전달받은 `reducer`에게 처리를 위임하면 됩니다! 
 
 ```js
 function undoable(reducer) {
@@ -251,7 +251,7 @@ function undoable(reducer) {
           future: newFuture
         }
       default:
-        // 전달된 reducer에게 액션 처리를 위임
+        // 전달된 reducer에게 action 처리를 위임
         const newPresent = reducer(present, action)
         if (present === newPresent) {
           return state
