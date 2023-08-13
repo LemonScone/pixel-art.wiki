@@ -222,7 +222,7 @@ reducer enhancer는 `reducer`를 파라미터로 받아서 새로운 action을 �
 
 ```js
 function undoable(reducer) {
-  // 초기 상태를 채우기 위해 빈 액션으로 reducer 호출
+  // 초기 상태를 채우기 위해 빈 action으로 reducer 호출
   const initialState = {
     past: [],
     present: reducer(undefined, {}),
