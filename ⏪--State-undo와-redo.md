@@ -281,7 +281,7 @@ const store = createStore(undoableCounter)
 
 ```js
 const counter = useSelector((state) => state.counter.present);
-```e
+```
 
 ## `redux-undo`
 
